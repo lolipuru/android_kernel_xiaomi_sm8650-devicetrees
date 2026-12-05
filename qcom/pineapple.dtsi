@@ -979,9 +979,7 @@
 		clocks = <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "xo";
 		qcom,proxy-clock-names = "xo";
-		status = "ok";
-
-		memory-region = <&spss_region_mem>;
+		status = "disabled";
 
 		qcom,signal-aop;
 		qcom,qmp = <&aoss_qmp>;
@@ -1026,7 +1024,7 @@
 		/* soc2sp rmb shared register physical address */
 		qcom,spcom-soc2sp-rmb-reg-addr = <0x01881030>;
 		qcom,spcom-soc2sp-rmb-sp-ssr-bit = <0>;
-		status = "ok";
+		status = "disabled";
 	};
 
 	spss_utils: qcom,spss_utils {
@@ -1044,9 +1042,8 @@
 		qcom,spss-debug-reg-addr1 = <0x01888020>;
 		qcom,spss-debug-reg-addr3 = <0x0188C020>;
 		qcom,spss-emul-type-reg-addr = <0x01fc8004>;
-		pil-mem = <&spss_region_mem>;
 		qcom,pil-size = <0x0F0000>; // padding to 960KB
-		status = "ok";
+		status = "disabled";
 	};
 
 	cluster-device {
@@ -2436,9 +2433,8 @@
 		clocks = <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "xo";
 		qcom,proxy-clock-names = "xo";
-		status = "ok";
+		status = "disabled";
 
-		memory-region = <&spss_region_mem>;
 		qcom,spss-scsr-bits = <24 25>;
 		qcom,extra-size = <4096>;
 
@@ -3435,23 +3431,6 @@
 		reg = <0x0 0x9b09c000 0x0 0x4000>;
 	};
 
-	spss_region_mem: spss_region_region@9b0a0000 {
-		no-map;
-		reg = <0x0 0x9b0a0000 0x0 0x1e0000>;
-	};
-
-	/* First part of the "SPU secure shared memory" region */
-	spu_tz_shared_mem: spu_secure_shared_memory_region@9b280000 {
-		no-map;
-		reg = <0x0 0x9b280000 0x0 0x60000>;
-	};
-
-	/* Second part of the "SPU secure shared memory" region */
-	spu_modem_shared_mem: spu_secure_shared_memory_region@9b2e0000 {
-		no-map;
-		reg = <0x0 0x9b2e0000 0x0 0x20000>;
-	};
-
 	camera_mem: camera_region@9b300000 {
 		no-map;
 		reg = <0x0 0x9b300000 0x0 0x800000>;
@@ -3484,7 +3463,7 @@
 
 	adsp_slpi_mem: adspslpi_region@9df00000 {
 		no-map;
-		reg = <0x0 0x9df00000 0x0 0x4680000>;
+		reg = <0x0 0x9df00000 0x0 0x4800000>;
 	};
 
 	/* uefi region can be reused by apps */
